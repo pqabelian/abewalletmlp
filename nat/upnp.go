@@ -148,6 +148,7 @@ func (u *Upnp) checkIgdVersion(versionString string, conn *net.UDPConn, remoteAd
 	n, _, err := conn.ReadFromUDP(buf)
 	if err != nil {
 		log.Errorf("cannot get response from address %s with error: %v for version string %s", ssdpUDP4Addr, err, versionString)
+		return false
 	} else {
 		response := string(buf[:n])
 		log.Debugf("version string %s get response:\n %v", versionString, response)
